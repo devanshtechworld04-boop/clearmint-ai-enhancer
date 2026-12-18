@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ClearMint AI</title>
+  <style>
+    :root {
+      --bg: #090e13; --surface: #111922; --surface-2: #17232f; --border: #20323f;
+      --text: #edf7f3; --muted: #8ea6a0; --mint: #10f5a8; --mint-dim: #00c888;
+      --mint-glow: rgba(16, 245, 168, 0.16); --danger: #ff5b6e; --warn: #f8c146;
+      --banner-pad: 60px; --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      background: radial-gradient(circle at top right, #102624 0%, var(--bg) 48%);
+      color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      overflow-x: hidden;
+    }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: rgba(9, 14, 19, 0.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--mint), #02a896); color: #032117;
+      display: grid; place-items: center; font-weight: 900; font-size: 15px;
+    }
+    .brand h1 { margin: 0; font-size: 16px; }
+    .brand span { display: block; font-size: 10px; color: var(--mint); font-weight: 700; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .pill {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 6px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .credit-pill {
+      border: 1px solid rgba(16,245,168,0.35); background: var(--mint-glow); color: var(--mint);
+      padding: 6px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 12px 14px calc(92px + var(--banner-pad) + env(safe-area-inset-bottom)); }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .hero-card {
+      border-radius: 18px; padding: 18px 14px; text-align: left; cursor: pointer; border: 1px solid var(--border);
+      background: linear-gradient(155deg, rgba(16,245,168,0.18), var(--surface)); color: var(--text);
+    }
+    .hero-card.alt { background: var(--surface-2); }
+    .hero-card .ico { font-size: 26px; display: block; margin-bottom: 8px; }
+    .hero-card strong { display: block; font-size: 15px; }
+    .hero-card small { color: var(--muted); font-size: 11px; }
+    .tools-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .tool-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 6px;
+      color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--mint), var(--mint-dim)); color: #022015; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-warn { background: linear-gradient(135deg, #ffd166, #f4a226); color: #241800; }
+    .btn-danger { background: rgba(255,91,110,0.16); color: var(--danger); border: 1px solid rgba(255,91,110,0.35); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 10px; font-size: 11px; border-radius: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tiny { font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .compare-wrap {
+      position: relative; width: 100%; overflow: hidden; border-radius: 14px;
+      background: #05080b; border: 1px solid var(--border); touch-action: none; max-height: 52vh; display: flex; justify-content: center;
+    }
+    .compare-stage { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+    .compare-stage canvas { display: block; max-width: 100%; max-height: 50vh; width: auto; height: auto; }
+    .after-layer { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); }
+    .split-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--mint); pointer-events: none; }
+    .split-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 32px; height: 32px; border-radius: 50%; background: var(--mint); color: #032016;
+      display: grid; place-items: center; font-weight: 900; font-size: 12px;
+    }
+    .slider-row { margin-bottom: 10px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+    input[type="range"] { width: 100%; accent-color: var(--mint); }
+    .video-box video { width: 100%; max-height: 44vh; border-radius: 12px; background: #05080b; display: block; }
+    .thumb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .thumb-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .thumb-item img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+    .thumb-meta { padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    nav.bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: calc(var(--banner-pad) + env(safe-area-inset-bottom)); z-index: 45;
+      background: rgba(11, 17, 23, 0.95); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px;
+    }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+    .nav-btn.active { color: var(--mint); }
+    .banner-slot {
+      position: fixed; left: 0; right: 0; bottom: 0; height: var(--banner-pad);
+      background: #060a0e; border-top: 1px solid #182730; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: #5b7370; z-index: 44; padding-bottom: env(safe-area-inset-bottom);
+    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 90; display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 350px; background: var(--surface); border: 1px solid var(--mint); border-radius: 20px; padding: 20px; text-align: center; }
+    .progress { width: 100%; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 14px 0; }
+    .progress > div { height: 100%; width: 0%; background: var(--mint); transition: width 0.2s linear; }
+    .toast {
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      background: #062519; border: 1px solid var(--mint); color: var(--mint);
+      padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 100; display: none;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">CM</div>
+    <div>
+      <h1>ClearMint AI</h1>
+      <span id="lbl-sub">100% On-Device • Ad-Supported</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="credit-pill" id="creditBadge">🎁 0 Free</span>
+    <button class="pill" onclick="toggleLang()" id="langBtn">తెలుగు</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: HOME & PHOTO -->
+  <section id="tab-home" class="pane active">
+    <input type="file" id="photoInput" accept="image/*" class="hidden" />
+
+    <div id="homeDashboard">
+      <div class="hero-grid">
+        <button class="hero-card" onclick="pickPhotoWithMode('auto')">
+          <span class="ico">✨</span>
+          <strong>Enhance</strong>
+          <small>2 Ads • HD Clarity</small>
+        </button>
+        <button class="hero-card alt" onclick="pickPhotoWithMode('face')">
+          <span class="ico">🧑</span>
+          <strong>Beautify</strong>
+          <small>2 Ads • Skin & Face</small>
+        </button>
+      </div>
+
+      <div class="tools-row">
+        <button class="tool-btn" onclick="pickPhotoWithMode('old')"><span>🕰</span><span>Restore</span></button>
+        <button class="tool-btn" onclick="pickPhotoWithMode('vivid')"><span>🎨</span><span>Colorize</span></button>
+        <button class="tool-btn" onclick="pickPhotoWithMode('night')"><span>🌙</span><span>Night</span></button>
+        <button class="tool-btn" onclick="pickPhotoWithMode('passport')"><span>🪪</span><span>ID Photo</span></button>
+      </div>
+
+      <div class="card row-between">
+        <div>
+          <strong style="font-size:13px;">Share & Earn 5 Ad-Free Photos</strong>
+          <p class="tiny" style="margin:2px 0 0;">Share ClearMint AI to unlock 5 free photo enhancements without ads.</p>
+        </div>
+        <button class="btn btn-warn btn-sm" onclick="shareAppForCredits()">Share +5</button>
+      </div>
+    </div>
+
+    <div id="photoEditor" class="hidden">
+      <div class="card" style="padding:10px;">
+        <div class="compare-wrap" id="compareWrap">
+          <div class="compare-stage" id="compareStage">
+            <canvas id="beforeCanvas"></canvas>
+            <div class="after-layer" id="afterLayer"><canvas id="afterCanvas"></canvas></div>
+            <div class="split-handle" id="splitHandle"><div class="split-knob">⇆</div></div>
+          </div>
+        </div>
+        <div class="row-between" style="margin-top:8px;">
+          <span class="tiny" id="imgInfo">Ready</span>
+          <button class="btn btn-secondary btn-sm" onclick="backToHome()">← Home</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="slider-row"><div class="slider-label"><span>Sharpness</span><strong id="v-sharp">55</strong></div><input type="range" id="s-sharp" min="0" max="100" value="55" /></div>
+        <div class="slider-row"><div class="slider-label"><span>HDR Recovery</span><strong id="v-hdr">35</strong></div><input type="range" id="s-hdr" min="0" max="100" value="35" /></div>
+        <div class="slider-row"><div class="slider-label"><span>Denoise</span><strong id="v-denoise">25</strong></div><input type="range" id="s-denoise" min="0" max="100" value="25" /></div>
+        <div class="slider-row"><div class="slider-label"><span>Vibrance</span><strong id="v-sat">20</strong></div><input type="range" id="s-sat" min="-30" max="80" value="20" /></div>
+        <div class="slider-row" style="margin-bottom:0;"><div class="slider-label"><span>Brightness</span><strong id="v-bright">8</strong></div><input type="range" id="s-bright" min="-40" max="60" value="8" /></div>
+      </div>
+
+      <div class="card">
+        <div class="grid-2">
+          <button class="btn btn-primary" onclick="runPhotoExport(false)">🎬 Save Photo (2 Ads)</button>
+          <button class="btn btn-warn" onclick="runPhotoExport(true)">✨ Clean No-WM (+1 Ad)</button>
+        </div>
+        <p class="tiny" style="margin:8px 0 0;">If you have Share Credits, photo enhance ads are waived automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: FILTERS -->
+  <section id="tab-filters" class="pane">
+    <div class="card">
+      <h3 style="margin:0 0 6px; font-size:15px;">Stylized AI Filters (On-Device)</h3>
+      <p class="tiny" style="margin:0 0 12px;">Tap any filter to watch 1 rewarded ad and apply it to your current photo.</p>
+      <div class="grid-2">
+        <button class="btn btn-secondary" onclick="applyFilterWithAd('old', 'Vintage Restore')">🕰 Vintage Restore (1 Ad)</button>
+        <button class="btn btn-secondary" onclick="applyFilterWithAd('vivid', 'Vibrant Pop')">🌈 Color Pop (1 Ad)</button>
+        <button class="btn btn-secondary" onclick="applyFilterWithAd('night', 'Night Boost')">🌙 Night Boost (1 Ad)</button>
+        <button class="btn btn-secondary" onclick="applyFilterWithAd('passportBlue', 'Studio Blue ID')">🪪 Studio Blue (1 Ad)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: VIDEO -->
+  <section id="tab-video" class="pane">
+    <input type="file" id="videoInput" accept="video/*" class="hidden" />
+    <div class="card">
+      <h3 style="margin:0 0 4px; font-size:15px;">Video Clarity Studio</h3>
+      <p class="tiny" style="margin:0 0 10px;">Best for 10–60s clips. Export requires 3 Rewarded Ads (+1 Ad to remove watermark).</p>
+      <button class="btn btn-primary btn-block" onclick="document.getElementById('videoInput').click()">🎬 Select Video</button>
+    </div>
+
+    <div id="vidPanel" class="card hidden">
+      <div class="video-box"><video id="vidPlayer" controls playsinline></video></div>
+      <div class="slider-row" style="margin-top:10px;"><div class="slider-label"><span>Contrast</span><strong id="vv-con">120%</strong></div><input type="range" id="vs-con" min="80" max="165" value="120" /></div>
+      <div class="slider-row"><div class="slider-label"><span>Brightness</span><strong id="vv-bri">108%</strong></div><input type="range" id="vs-bri" min="70" max="150" value="108" /></div>
+      <div class="slider-row"><div class="slider-label"><span>Saturation</span><strong id="vv-sat">122%</strong></div><input type="range" id="vs-sat" min="50" max="180" value="122" /></div>
+      <div class="grid-2">
+        <button class="btn btn-primary" onclick="runVideoExport(false)">🎬 Export (3 Ads)</button>
+        <button class="btn btn-warn" onclick="runVideoExport(true)">✨ Clean Export (4 Ads)</button>
+      </div>
+      <p class="tiny" id="vidStatus" style="margin:8px 0 0;"></p>
+    </div>
+  </section>
+
+  <!-- TAB 4: SAVED -->
+  <section id="tab-saved" class="pane">
+    <div class="card row-between">
+      <div><h3 style="margin:0; font-size:15px;">Saved Gallery</h3><p class="tiny" style="margin:2px 0 0;">Stored locally on device</p></div>
+      <button class="btn btn-danger btn-sm" onclick="clearSaved()">Clear</button>
+    </div>
+    <div id="savedGrid" class="thumb-grid"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('home', this)"><span>🏠</span><span>Home</span></button>
+  <button class="nav-btn" onclick="switchTab('filters', this)"><span>🎨</span><span>Filters</span></button>
+  <button class="nav-btn" onclick="switchTab('video', this)"><span>🎬</span><span>Video</span></button>
+  <button class="nav-btn" onclick="switchTab('saved', this)"><span>🖼</span><span>Saved</span></button>
+</nav>
+<div class="banner-slot" id="bannerSlot">AdMob Adaptive Banner Slot</div>
+
+<div class="modal-backdrop" id="adModal">
+  <div class="modal">
+    <div style="font-size:30px;">🎁</div>
+    <h3 style="margin:8px 0 4px;" id="adTitle">Rewarded Ad</h3>
+    <p class="tiny" id="adSub">Preview mode in browser; native AdMob runs inside APK.</p>
+    <div class="progress"><div id="adBar"></div></div>
+    <strong id="adCount" style="color:var(--mint); font-size:12px;">5s</strong>
+  </div>
+</div>
+<div class="toast" id="toast">Done</div>
+
+<script>
+// REPLACE WITH YOUR NEW ADMOB APP'S UNIT IDS BEFORE PLAY STORE LAUNCH
+const ADMOB = {
+  bannerId: "ca-app-pub-3940256099942544/9214589741",
+  rewardedId: "ca-app-pub-3940256099942544/5224354917",
+  isTesting: true
+};
+
+const PRESETS = {
+  auto:         { sharp: 55, hdr: 35, denoise: 25, sat: 20, bright: 8,  sepiaFix: false, bg: null },
+  face:         { sharp: 68, hdr: 30, denoise: 42, sat: 12, bright: 12, sepiaFix: false, bg: null },
+  old:          { sharp: 62, hdr: 50, denoise: 36, sat: 18, bright: 15, sepiaFix: true,  bg: null },
+  night:        { sharp: 42, hdr: 75, denoise: 40, sat: 24, bright: 32, sepiaFix: false, bg: null },
+  vivid:        { sharp: 50, hdr: 28, denoise: 15, sat: 52, bright: 6,  sepiaFix: false, bg: null },
+  passport:     { sharp: 60, hdr: 45, denoise: 35, sat: 8,  bright: 18, sepiaFix: false, bg: "#ffffff" },
+  passportBlue: { sharp: 60, hdr: 45, denoise: 35, sat: 8,  bright: 16, sepiaFix: false, bg: "#2b7de9" }
+};
+
+let currentPreset = "auto", sourceImg = null, baseCanvas = document.createElement("canvas"), db = null, lang = "en";
+
+function getCredits() { return Number(localStorage.getItem("cm_free_credits") || "0"); }
+function setCredits(n) { localStorage.setItem("cm_free_credits", String(Math.max(0, n))); renderCredits(); }
+function renderCredits() { document.getElementById("creditBadge").textContent = `🎁 ${getCredits()} Free`; }
+
+function toggleLang() {
+  lang = lang === "en" ? "te" : "en";
+  document.getElementById("langBtn").textContent = lang === "en" ? "తెలుగు" : "English";
+  document.getElementById("lbl-sub").textContent = lang === "en" ? "100% On-Device • Ad-Supported" : "100% ఫోన్‌లోనే • యాడ్స్ ఆధారిత";
+}
+
+function toast(m) {
+  const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block";
+  clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 2400);
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  if (id === "saved") renderSaved();
+}
+
+function isNative() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
+
+async function initAds() {
+  if (!isNative() || !window.Capacitor.Plugins?.AdMob) return;
+  try {
+    const { AdMob } = window.Capacitor.Plugins;
+    await AdMob.initialize({ initializeForTesting: ADMOB.isTesting });
+    await AdMob.showBanner({ adId: ADMOB.bannerId, adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", isTesting: ADMOB.isTesting });
+    document.getElementById("bannerSlot").textContent = "";
+    await AdMob.prepareRewardVideoAd({ adId: ADMOB.rewardedId, isTesting: ADMOB.isTesting });
+  } catch (e) { console.warn(e); }
+}
+
+function showRewardedAd(label) {
+  return new Promise(async (resolve) => {
+    if (isNative() && window.Capacitor.Plugins?.AdMob) {
+      const { AdMob } = window.Capacitor.Plugins;
+      let reward = false, rSub = null, dSub = null;
+      try {
+        await AdMob.prepareRewardVideoAd({ adId: ADMOB.rewardedId, isTesting: ADMOB.isTesting });
+        rSub = await AdMob.addListener("onRewardedVideoAdReward", () => { reward = true; });
+        dSub = await AdMob.addListener("onRewardedVideoAdDismissed", async () => {
+          rSub?.remove(); dSub?.remove();
+          await AdMob.prepareRewardVideoAd({ adId: ADMOB.rewardedId, isTesting: ADMOB.isTesting });
+          resolve(reward);
+        });
+        await AdMob.showRewardVideoAd();
+        return;
+      } catch (e) { rSub?.remove(); dSub?.remove(); }
+    }
+    const modal = document.getElementById("adModal"), bar = document.getElementById("adBar"), cnt = document.getElementById("adCount");
+    document.getElementById("adTitle").textContent = label;
+    modal.classList.add("open");
+    let s = 4; bar.style.width = "0%"; cnt.textContent = `${s}s`;
+    const iv = setInterval(() => {
+      s--; bar.style.width = `${((4 - s) / 4) * 100}%`; cnt.textContent = `${s}s`;
+      if (s <= 0) { clearInterval(iv); modal.classList.remove("open"); resolve(true); }
+    }, 750);
+  });
+}
+
+async function runMultiAds(count, title) {
+  for (let i = 1; i <= count; i++) {
+    const ok = await showRewardedAd(`${title} (${i}/${count})`);
+    if (!ok) { toast("Watch full ad to continue"); return false; }
+  }
+  return true;
+}
+
+async function shareAppForCredits() {
+  const shareUrl = "https://play.google.com/store/apps/details?id=com.dystoffline.clearmintai";
+  if (isNative() && window.Capacitor.Plugins?.Share) {
+    try { await window.Capacitor.Plugins.Share.share({ title: "ClearMint AI", text: "Enhance photos & videos with ClearMint AI:", url: shareUrl }); } catch (e) {}
+  } else if (navigator.share) {
+    try { await navigator.share({ title: "ClearMint AI", url: shareUrl }); } catch (e) {}
+  }
+  setCredits(getCredits() + 5);
+  toast("Unlocked +5 Ad-Free Photo Credits!");
+}
+
+function pickPhotoWithMode(preset) {
+  currentPreset = preset;
+  const p = PRESETS[preset] || PRESETS.auto;
+  ["sharp","hdr","denoise","sat","bright"].forEach(k => {
+    document.getElementById("s-" + k).value = p[k];
+    document.getElementById("v-" + k).textContent = p[k];
+  });
+  document.getElementById("photoInput").click();
+}
+
+document.getElementById("photoInput").addEventListener("change", (e) => {
+  const f = e.target.files?.[0]; if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      sourceImg = img;
+      const sc = Math.min(1, 1050 / Math.max(img.width, img.height));
+      baseCanvas.width = Math.round(img.width * sc); baseCanvas.height = Math.round(img.height * sc);
+      baseCanvas.getContext("2d").drawImage(img, 0, 0, baseCanvas.width, baseCanvas.height);
+      const bC = document.getElementById("beforeCanvas"); bC.width = baseCanvas.width; bC.height = baseCanvas.height;
+      bC.getContext("2d").drawImage(baseCanvas, 0, 0);
+      document.getElementById("homeDashboard").classList.add("hidden");
+      document.getElementById("photoEditor").classList.remove("hidden");
+      document.getElementById("imgInfo").textContent = `${img.width}×${img.height}px`;
+      renderPreview();
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(f);
+  e.target.value = "";
+});
+
+function backToHome() {
+  document.getElementById("photoEditor").classList.add("hidden");
+  document.getElementById("homeDashboard").classList.remove("hidden");
+}
+
+function clamp(v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+
+function enhanceCanvas(src, dst, presetKey) {
+  const p = PRESETS[presetKey] || PRESETS.auto;
+  const sharp = Number(document.getElementById("s-sharp").value);
+  const hdr = Number(document.getElementById("s-hdr").value) / 100;
+  const denoise = Number(document.getElementById("s-denoise").value);
+  const sat = Number(document.getElementById("s-sat").value) / 100;
+  const bright = Number(document.getElementById("s-bright").value) * 1.1;
+  const w = src.width, h = src.height;
+  dst.width = w; dst.height = h;
+  const ctx = dst.getContext("2d", { willReadFrequently: true });
+  if (p.bg) { ctx.fillStyle = p.bg; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 0.92; }
+  ctx.drawImage(src, 0, 0, w, h); ctx.globalAlpha = 1;
+  const img = ctx.getImageData(0, 0, w, h), d = img.data, work = new Uint8ClampedArray(d);
+  if (denoise > 0) {
+    const st = (denoise / 100) * 0.5;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const i = (y * w + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        const avg = (d[i+c] + d[i-4+c] + d[i+4+c] + d[i-w*4+c] + d[i+w*4+c]) * 0.2;
+        work[i+c] = d[i+c] + (avg - d[i+c]) * st;
+      }
+    }
+  }
+  const amt = (sharp / 100) * 1.35;
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    const i = (y * w + x) * 4;
+    for (let c = 0; c < 3; c++) {
+      const base = work[i+c];
+      const blur = (work[i-4+c] + work[i+4+c] + work[i-w*4+c] + work[i+w*4+c]) * 0.25;
+      const lum = base / 255;
+      const lift = hdr * Math.pow(1 - lum, 2) * 45 + bright;
+      let v = base + (base - blur) * amt + lift;
+      if (p.sepiaFix && c === 2) v *= 1.12;
+      d[i+c] = clamp(v);
+    }
+    const g = (d[i] + d[i+1] + d[i+2]) / 3;
+    d[i] = clamp(g + (d[i] - g) * (1 + sat));
+    d[i+1] = clamp(g + (d[i+1] - g) * (1 + sat));
+    d[i+2] = clamp(g + (d[i+2] - g) * (1 + sat));
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+function renderPreview() {
+  if (!sourceImg) return;
+  enhanceCanvas(baseCanvas, document.getElementById("afterCanvas"), currentPreset);
+}
+
+["sharp","hdr","denoise","sat","bright"].forEach(k => {
+  document.getElementById("s-" + k).addEventListener("input", () => {
+    document.getElementById("v-" + k).textContent = document.getElementById("s-" + k).value;
+    renderPreview();
+  });
+});
+
+async function applyFilterWithAd(preset, label) {
+  if (!sourceImg) { toast("Select a photo on Home first"); return; }
+  const ok = await runMultiAds(1, label);
+  if (!ok) return;
+  currentPreset = preset;
+  renderPreview();
+  switchTab("home", document.querySelector(".nav-btn"));
+  toast(`${label} Applied!`);
+}
+
+async function runPhotoExport(removeWm) {
+  if (!sourceImg) return;
+  const credits = getCredits();
+  if (credits > 0 && !removeWm) {
+    setCredits(credits - 1);
+    toast(`Used 1 Free Credit (${credits - 1} left)`);
+  } else {
+    const needed = removeWm ? 3 : 2;
+    const ok = await runMultiAds(needed, removeWm ? "Clean Photo Export" : "Photo Enhance");
+    if (!ok) return;
+  }
+  const out = document.createElement("canvas");
+  enhanceCanvas(baseCanvas, out, currentPreset);
+  if (!removeWm) {
+    const ctx = out.getContext("2d");
+    ctx.font = "800 22px system-ui"; ctx.fillStyle = "rgba(16,245,168,0.85)";
+    ctx.fillText("ClearMint AI", out.width - 155, out.height - 20);
+  }
+  const url = out.toDataURL("image/jpeg", 0.94);
+  const name = `ClearMint_${Date.now()}.jpg`;
+  const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+  await saveDB(url, name);
+  toast("Photo Saved!");
+}
+
+const vidPlayer = document.getElementById("vidPlayer");
+document.getElementById("videoInput").addEventListener("change", (e) => {
+  const f = e.target.files?.[0]; if (!f) return;
+  vidPlayer.src = URL.createObjectURL(f);
+  document.getElementById("vidPanel").classList.remove("hidden");
+});
+function vidFilter() {
+  return `contrast(${document.getElementById("vs-con").value}%) brightness(${document.getElementById("vs-bri").value}%) saturate(${document.getElementById("vs-sat").value}%)`;
+}
+["con","bri","sat"].forEach(k => document.getElementById("vs-" + k).addEventListener("input", () => {
+  document.getElementById("vv-" + k).textContent = document.getElementById("vs-" + k).value + "%";
+  vidPlayer.style.filter = vidFilter();
+}));
+
+async function runVideoExport(clean) {
+  if (!vidPlayer.src) return;
+  const ok = await runMultiAds(clean ? 4 : 3, clean ? "Clean Video Export" : "Video Export");
+  if (!ok) return;
+  const st = document.getElementById("vidStatus");
+  st.textContent = "Rendering video... Keep screen awake.";
+  const c = document.createElement("canvas"); c.width = 640; c.height = 360;
+  const ctx = c.getContext("2d");
+  const rec = new MediaRecorder(c.captureStream(24), { mimeType: MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "" });
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const url = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    const a = document.createElement("a"); a.href = url; a.download = `ClearMint_Vid_${Date.now()}.webm`; a.click();
+    st.textContent = "Exported!"; toast("Video Saved!");
+  };
+  vidPlayer.currentTime = 0; rec.start(); await vidPlayer.play();
+  const loop = () => {
+    if (vidPlayer.paused || vidPlayer.ended) { if (rec.state === "recording") rec.stop(); return; }
+    ctx.filter = vidFilter(); ctx.drawImage(vidPlayer, 0, 0, c.width, c.height);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+function openDB() {
+  return new Promise(res => {
+    const r = indexedDB.open("ClearMintDB", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("items", { keyPath: "id" });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => res(null);
+  });
+}
+async function saveDB(dataUrl, name) {
+  if (!db) db = await openDB(); if (!db) return;
+  db.transaction("items", "readwrite").objectStore("items").put({ id: Date.now() + Math.random(), name, dataUrl });
+}
+async function renderSaved() {
+  if (!db) db = await openDB(); if (!db) return;
+  const g = document.getElementById("savedGrid"); g.innerHTML = "";
+  const req = db.transaction("items", "readonly").objectStore("items").getAll();
+  req.onsuccess = () => {
+    (req.result || []).reverse().forEach(it => {
+      const d = document.createElement("div"); d.className = "thumb-item";
+      d.innerHTML = `<img src="${it.dataUrl}" /><div class="thumb-meta"><a class="btn btn-primary btn-sm" href="${it.dataUrl}" download="${it.name}">Download</a></div>`;
+      g.appendChild(d);
+    });
+  };
+}
+async function clearSaved() {
+  if (!db) db = await openDB(); if (!db) return;
+  db.transaction("items", "readwrite").objectStore("items").clear(); renderSaved();
+}
+
+const wrap = document.getElementById("compareWrap"); let drag = false;
+wrap.addEventListener("pointerdown", e => { drag = true; wrap.setPointerCapture(e.pointerId); });
+wrap.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const r = document.getElementById("compareStage").getBoundingClientRect();
+  const pct = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+  document.getElementById("afterLayer").style.clipPath = `inset(0 0 0 ${pct}%)`;
+  document.getElementById("splitHandle").style.left = pct + "%";
+});
+wrap.addEventListener("pointerup", () => drag = false);
+
+renderCredits(); initAds();
+</script>
+</body>
+</html>
