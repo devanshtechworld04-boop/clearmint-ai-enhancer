@@ -1,0 +1,8 @@
+{
+  "appId": "com.dystoffline.clearmintai",
+  "appName": "ClearMint AI",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
