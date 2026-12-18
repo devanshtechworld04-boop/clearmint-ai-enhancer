@@ -1,0 +1,92 @@
+name: Build ClearMint AI Android (APK + AAB + JKS)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - run: npm install
+      - run: npx cap add android
+      - name: Configure AdMob App ID & Large Heap
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713' }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          m_path = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          m = m_path.read_text(encoding="utf-8")
+          if 'android:largeHeap="true"' not in m:
+              m = m.replace("<application", '<application android:largeHeap="true"', 1)
+          meta = '<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id"/>'
+          if "com.google.android.gms.ads.APPLICATION_ID" not in m:
+              m = m.replace("</application>", f"    {meta}\n    </application>", 1)
+          m_path.write_text(m, encoding="utf-8")
+          s_path = pathlib.Path("android/app/src/main/res/values/strings.xml")
+          s = s_path.read_text(encoding="utf-8")
+          if 'name="admob_app_id"' not in s:
+              s = s.replace("</resources>", f'    <string name="admob_app_id">{os.environ["ADMOB_APP_ID"]}</string>\n</resources>', 1)
+          s_path.write_text(s, encoding="utf-8")
+          PY
+      - run: npx cap sync android
+      - name: Prepare Keystore
+        id: ks
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$GITHUB_WORKSPACE/release.jks"
+            echo "gen=false" >> "$GITHUB_OUTPUT"
+            echo "sp=$KS_PASS" >> "$GITHUB_OUTPUT"
+            echo "al=${KEY_ALIAS:-clearmint}" >> "$GITHUB_OUTPUT"
+            echo "kp=${KEY_PASS:-$KS_PASS}" >> "$GITHUB_OUTPUT"
+          else
+            keytool -genkeypair -v -keystore "$GITHUB_WORKSPACE/release.jks" -alias clearmint \
+              -keyalg RSA -keysize 2048 -validity 10000 -storepass ClearMint2026! -keypass ClearMint2026! \
+              -dname "CN=ClearMint AI, O=Dystoffline, C=IN"
+            echo "gen=true" >> "$GITHUB_OUTPUT"
+            echo "sp=ClearMint2026!" >> "$GITHUB_OUTPUT"
+            echo "al=clearmint" >> "$GITHUB_OUTPUT"
+            echo "kp=ClearMint2026!" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build Debug APK, Signed Release APK & AAB
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/release.jks" \
+            -Pandroid.injected.signing.store.password="${{ steps.ks.outputs.sp }}" \
+            -Pandroid.injected.signing.key.alias="${{ steps.ks.outputs.al }}" \
+            -Pandroid.injected.signing.key.password="${{ steps.ks.outputs.kp }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClearMint-Debug-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClearMint-Release-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClearMint-PlayStore-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
+      - if: steps.ks.outputs.gen == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClearMint-KEYSTORE-BACKUP
+          path: release.jks
