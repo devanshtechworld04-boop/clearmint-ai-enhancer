@@ -3,146 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ClearMint AI</title>
+  <title>Unlimited AI Photo Enhancer</title>
   <style>
     :root {
-      --bg: #0d0907;
-      --surface: #17110d;
-      --surface-2: #221913;
-      --border: #38271c;
-      --text: #fff7f2;
-      --muted: #b8a396;
-      --orange: #ff6b1a;
-      --orange-2: #ff9838;
-      --orange-glow: rgba(255, 107, 26, 0.22);
-      --danger: #ff5b6e;
-      --banner-pad: 60px;
-      --radius: 16px;
+      --bg: #0b0f17;
+      --card: #121926;
+      --card-2: #192233;
+      --line: #27344d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f43f5e;
+      --banner: 60px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0; width: 100%; min-height: 100%;
-      background: radial-gradient(circle at top right, #2e170b 0%, var(--bg) 52%);
+      margin: 0; padding: 0; min-height: 100%;
+      background: linear-gradient(180deg, #131b2b 0%, var(--bg) 38%);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
       overflow-x: hidden;
     }
     header {
       position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-      background: rgba(13, 9, 7, 0.92); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--orange), var(--orange-2));
-      color: #1c0900; display: grid; place-items: center; font-weight: 900; font-size: 15px;
-      box-shadow: 0 4px 16px var(--orange-glow);
+      width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111827; display: grid; place-items: center; font-weight: 900; font-size: 14px;
     }
-    .brand h1 { margin: 0; font-size: 16px; }
-    .brand span { display: block; font-size: 10px; color: var(--orange-2); font-weight: 700; }
-    .header-actions { display: flex; align-items: center; gap: 6px; }
-    .pill {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      padding: 6px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer;
+    .brand h1 { margin: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand span { display: block; font-size: 10px; color: var(--accent-2); font-weight: 700; }
+    .hdr-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+    .chip-btn {
+      border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+      border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
     main {
-      max-width: 740px; margin: 0 auto;
-      padding: 12px 14px calc(24px + var(--banner-pad) + env(safe-area-inset-bottom));
+      max-width: 760px; margin: 0 auto;
+      padding: 12px 14px calc(24px + var(--banner) + env(safe-area-inset-bottom));
     }
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
-    .section-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--orange-2); display: flex; justify-content: space-between; align-items: center; }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .hero-card {
-      border-radius: 16px; padding: 16px 14px; text-align: left; cursor: pointer;
-      border: 1px solid rgba(255, 107, 26, 0.45);
-      background: linear-gradient(155deg, rgba(255, 107, 26, 0.25), var(--surface-2)); color: var(--text);
-    }
-    .hero-card.alt { border-color: var(--border); background: var(--surface-2); }
-    .hero-card .ico { font-size: 24px; display: block; margin-bottom: 6px; }
-    .hero-card strong { display: block; font-size: 14px; }
-    .hero-card small { color: var(--muted); font-size: 11px; }
-    .tools-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .tool-btn {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 6px; color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-    }
-    .tool-btn.active { border-color: var(--orange); color: var(--orange-2); background: rgba(255,107,26,0.12); }
+    .title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .title-row h2 { margin: 0; font-size: 14px; color: var(--accent-2); }
+    .muted { color: var(--muted); font-size: 11px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .btn {
-      border: none; border-radius: 12px; padding: 11px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 12px; padding: 11px 12px; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--orange), var(--orange-2)); color: #1b0800; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(255,91,110,0.16); color: var(--danger); border: 1px solid rgba(255,91,110,0.35); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #111827; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--line); }
+    .btn-danger { background: rgba(244,63,94,0.16); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
     .btn-block { width: 100%; }
     .btn-sm { padding: 7px 10px; font-size: 11px; border-radius: 10px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .tiny { font-size: 11px; color: var(--muted); line-height: 1.45; }
 
-    .compare-wrap {
-      position: relative; width: 100%; overflow: hidden; border-radius: 12px;
-      background: #070504; border: 1px solid var(--border); touch-action: none; max-height: 46vh; display: flex; justify-content: center;
+    .strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .strip::-webkit-scrollbar { display: none; }
+    .preset {
+      flex: 0 0 auto; padding: 8px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+      font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .compare-stage { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
-    .compare-stage canvas { display: block; max-width: 100%; max-height: 44vh; width: auto; height: auto; }
-    .after-layer { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); }
-    .split-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--orange-2); pointer-events: none; }
-    .split-knob {
+    .preset.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-2); }
+
+    .stage-box {
+      position: relative; width: 100%; overflow: hidden; border-radius: 14px;
+      background: #06090f; border: 1px solid var(--line); touch-action: none;
+      max-height: 46vh; display: flex; justify-content: center;
+    }
+    .stage-inner { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+    .stage-inner canvas { display: block; max-width: 100%; max-height: 44vh; width: auto; height: auto; }
+    .after-clip { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); }
+    .split-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--accent-2); pointer-events: none; }
+    .split-dot {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 32px; height: 32px; border-radius: 50%; background: var(--orange); color: #1b0800;
+      width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #111827;
       display: grid; place-items: center; font-weight: 900; font-size: 12px;
     }
-
-    .slider-row { margin-bottom: 8px; }
-    .slider-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
-    input[type="range"] { width: 100%; accent-color: var(--orange); }
-
-    .video-box video { width: 100%; max-height: 40vh; border-radius: 12px; background: #070504; display: block; }
-    .thumb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .thumb-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .thumb-item img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-    .thumb-meta { padding: 6px; }
-
-    /* Settings Sheet */
-    .sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 80; display: none; align-items: flex-end; }
-    .sheet-backdrop.open { display: flex; }
-    .sheet {
-      width: 100%; max-height: 88vh; overflow-y: auto;
-      background: var(--surface); border-top: 1px solid var(--orange);
-      border-radius: 22px 22px 0 0; padding: 14px 14px 28px;
+    .wm-overlay {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
     }
-    .menu-group { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
-    .menu-item {
-      width: 100%; background: none; border: none; border-bottom: 1px solid var(--border);
+    .wm-overlay span {
+      transform: rotate(-24deg); font-size: 18px; font-weight: 900; letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.28); text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      white-space: nowrap;
+    }
+    .wm-corner {
+      position: absolute; right: 10px; bottom: 10px; pointer-events: none;
+      background: rgba(11, 15, 23, 0.72); border: 1px solid rgba(251, 191, 36, 0.5);
+      color: var(--accent-2); padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 800;
+    }
+
+    .slider { margin-bottom: 8px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .vid-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #06090f; }
+    .vid-wrap video { width: 100%; max-height: 40vh; display: block; }
+
+    .thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .thumb { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+    .thumb .p { padding: 6px; }
+
+    .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 80; display: none; align-items: flex-end; }
+    .sheet-bg.open { display: flex; }
+    .sheet {
+      width: 100%; max-height: 86vh; overflow-y: auto;
+      background: var(--card); border-top: 1px solid var(--accent);
+      border-radius: 20px 20px 0 0; padding: 14px 14px 28px;
+    }
+    .list { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .row-btn {
+      width: 100%; background: none; border: none; border-bottom: 1px solid var(--line);
       color: var(--text); padding: 13px 14px; text-align: left; font-size: 13px; font-weight: 700;
       display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
-    .menu-item:last-child { border-bottom: none; }
-    .menu-sub { color: var(--muted); font-size: 11px; font-weight: 600; }
+    .row-btn:last-child { border-bottom: none; }
 
     .banner-slot {
-      position: fixed; left: 0; right: 0; bottom: 0; height: var(--banner-pad);
-      background: #090605; border-top: 1px solid var(--border);
+      position: fixed; left: 0; right: 0; bottom: 0; height: var(--banner);
+      background: #070a10; border-top: 1px solid var(--line);
       display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted); z-index: 44;
       padding-bottom: env(safe-area-inset-bottom);
     }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 95; display: none; align-items: center; justify-content: center; padding: 18px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--orange); border-radius: 20px; padding: 20px; text-align: center; }
-    .progress { width: 100%; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 14px 0; }
-    .progress > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--orange), var(--orange-2)); transition: width 0.2s linear; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 95; display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 350px; background: var(--card); border: 1px solid var(--accent); border-radius: 18px; padding: 20px; text-align: center; }
+    .bar { width: 100%; height: 8px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin: 14px 0; }
+    .bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.2s linear; }
     .toast {
       position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-      background: #2b1305; border: 1px solid var(--orange); color: var(--orange-2);
-      padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 120; display: none;
+      background: #2b1d05; border: 1px solid var(--accent); color: var(--accent-2);
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 120; display: none;
     }
     .hidden { display: none !important; }
   </style>
@@ -151,165 +157,167 @@
 
 <header>
   <div class="brand">
-    <div class="logo">CM</div>
+    <div class="logo">AI</div>
     <div>
-      <h1>ClearMint AI</h1>
-      <span id="lbl-sub">100% On-Device • Ad-Supported</span>
+      <h1>Unlimited AI Photo Enhancer</h1>
+      <span>On-Device Studio</span>
     </div>
   </div>
-  <div class="header-actions">
-    <button class="pill" onclick="shareApp()">📤 Share</button>
-    <button class="pill" onclick="openSettings()">⚙️ Settings</button>
+  <div class="hdr-actions">
+    <button class="chip-btn" onclick="shareApp()">Share</button>
+    <button class="chip-btn" onclick="openSettings()">Settings</button>
   </div>
 </header>
 
 <main>
-  <!-- 1. QUICK MODES & PHOTO PICKER -->
+  <!-- PHOTO STUDIO -->
   <section class="card">
     <input type="file" id="photoInput" accept="image/*" class="hidden" />
-    <div class="hero-grid">
-      <button class="hero-card" onclick="pickPhoto('auto')">
-        <span class="ico">✨</span>
-        <strong>Enhance Photo</strong>
-        <small>2 Ads • HD Clarity</small>
-      </button>
-      <button class="hero-card alt" onclick="pickPhoto('face')">
-        <span class="ico">🧑</span>
-        <strong>Beautify</strong>
-        <small>2 Ads • Skin & Face</small>
-      </button>
+    <div class="title-row">
+      <h2>Photo Enhancement</h2>
+      <span class="muted" id="photoMeta">Select a photo</span>
     </div>
-    <div class="tools-row">
-      <button class="tool-btn active" data-p="auto" onclick="selectPreset('auto', this)"><span>⚡</span><span>Auto</span></button>
-      <button class="tool-btn" data-p="old" onclick="selectPreset('old', this)"><span>🕰</span><span>Restore</span></button>
-      <button class="tool-btn" data-p="vivid" onclick="selectPreset('vivid', this)"><span>🎨</span><span>Colorize</span></button>
-      <button class="tool-btn" data-p="passport" onclick="selectPreset('passport', this)"><span>🪪</span><span>ID Photo</span></button>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <button class="btn btn-primary" onclick="pickPhoto('auto')">Enhance Photo</button>
+      <button class="btn btn-secondary" onclick="pickPhoto('face')">Face Beautify</button>
     </div>
-  </section>
 
-  <!-- 2. BEFORE / AFTER EDITOR & CONTROLS -->
-  <section id="photoCard" class="card hidden">
-    <div class="section-title">
-      <span>Before / After Studio</span>
-      <span class="tiny" id="imgInfo">Ready</span>
+    <div class="strip" id="presetStrip" style="margin-bottom:10px;">
+      <button class="preset active" data-p="auto">Auto HD</button>
+      <button class="preset" data-p="face">Face Crisp</button>
+      <button class="preset" data-p="old">Restore</button>
+      <button class="preset" data-p="vivid">Colorize</button>
+      <button class="preset" data-p="night">Night Boost</button>
+      <button class="preset" data-p="warm">Warm Film</button>
+      <button class="preset" data-p="hdr">Crisp HDR</button>
+      <button class="preset" data-p="matte">Soft Matte</button>
+      <button class="preset" data-p="passport">ID White</button>
+      <button class="preset" data-p="passportBlue">ID Blue</button>
     </div>
-    <div class="compare-wrap" id="compareWrap">
-      <div class="compare-stage" id="compareStage">
-        <canvas id="beforeCanvas"></canvas>
-        <div class="after-layer" id="afterLayer"><canvas id="afterCanvas"></canvas></div>
-        <div class="split-handle" id="splitHandle"><div class="split-knob">⇆</div></div>
+
+    <div id="photoStageCard" class="hidden">
+      <div class="stage-box" id="stageBox">
+        <div class="stage-inner" id="stageInner">
+          <canvas id="beforeCanvas"></canvas>
+          <div class="after-clip" id="afterClip"><canvas id="afterCanvas"></canvas></div>
+          <div class="split-line" id="splitLine"><div class="split-dot">⇆</div></div>
+          <div class="wm-overlay" id="wmCenter"><span>Unlimited AI Photo Enhancer</span></div>
+          <div class="wm-corner" id="wmCorner">Watermark Active</div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="slider"><div class="slider-top"><span>Sharpness</span><strong id="v-sharp">58</strong></div><input type="range" id="s-sharp" min="0" max="100" value="58" /></div>
+        <div class="slider"><div class="slider-top"><span>Brightness</span><strong id="v-bright">10</strong></div><input type="range" id="s-bright" min="-40" max="60" value="10" /></div>
+        <div class="slider"><div class="slider-top"><span>Contrast</span><strong id="v-contrast">18</strong></div><input type="range" id="s-contrast" min="-30" max="60" value="18" /></div>
+        <div class="slider"><div class="slider-top"><span>HDR Shadows</span><strong id="v-hdr">35</strong></div><input type="range" id="s-hdr" min="0" max="100" value="35" /></div>
+        <div class="slider"><div class="slider-top"><span>Denoise</span><strong id="v-denoise">25</strong></div><input type="range" id="s-denoise" min="0" max="100" value="25" /></div>
+        <div class="slider"><div class="slider-top"><span>Vibrance</span><strong id="v-sat">22</strong></div><input type="range" id="s-sat" min="-30" max="80" value="22" /></div>
+        <div class="slider"><div class="slider-top"><span>Warmth</span><strong id="v-warm">6</strong></div><input type="range" id="s-warm" min="-35" max="45" value="6" /></div>
+        <div class="slider"><div class="slider-top"><span>Vignette</span><strong id="v-vig">10</strong></div><input type="range" id="s-vig" min="0" max="80" value="10" /></div>
+      </div>
+
+      <div class="grid-3" style="margin-top:8px;">
+        <button class="btn btn-secondary" onclick="unlockCleanPhoto()">Unlock Clean</button>
+        <button class="btn btn-primary" onclick="exportPhoto(false)">Save Gallery</button>
+        <button class="btn btn-secondary" onclick="exportPhoto(true)">Save Clean</button>
       </div>
     </div>
-    <div style="margin-top:10px;">
-      <div class="slider-row"><div class="slider-label"><span>Sharpness</span><strong id="v-sharp">55</strong></div><input type="range" id="s-sharp" min="0" max="100" value="55" /></div>
-      <div class="slider-row"><div class="slider-label"><span>HDR Shadow Lift</span><strong id="v-hdr">35</strong></div><input type="range" id="s-hdr" min="0" max="100" value="35" /></div>
-      <div class="slider-row"><div class="slider-label"><span>Denoise</span><strong id="v-denoise">25</strong></div><input type="range" id="s-denoise" min="0" max="100" value="25" /></div>
-      <div class="slider-row"><div class="slider-label"><span>Vibrance</span><strong id="v-sat">20</strong></div><input type="range" id="s-sat" min="-30" max="80" value="20" /></div>
-      <div class="slider-row"><div class="slider-label"><span>Brightness</span><strong id="v-bright">8</strong></div><input type="range" id="s-bright" min="-40" max="60" value="8" /></div>
-    </div>
-    <div class="grid-2">
-      <button class="btn btn-primary" onclick="runPhotoExport(false)">Save Photo (2 Ads)</button>
-      <button class="btn btn-secondary" onclick="runPhotoExport(true)">No Watermark (+1 Ad)</button>
-    </div>
   </section>
 
-  <!-- 3. STYLIZED AI FILTERS (1 AD EACH) -->
-  <section class="card">
-    <div class="section-title"><span>Stylized Filters (On-Device)</span></div>
-    <div class="grid-2">
-      <button class="btn btn-secondary" onclick="applyFilterAd('night', 'Night Boost')">🌙 Night Boost (1 Ad)</button>
-      <button class="btn btn-secondary" onclick="applyFilterAd('passportBlue', 'Studio Blue ID')">🪪 Blue ID BG (1 Ad)</button>
-    </div>
-  </section>
-
-  <!-- 4. BATCH QUEUE (UP TO 5 PHOTOS) -->
+  <!-- BATCH QUEUE (1 AD = 2 PHOTOS) -->
   <section class="card">
     <input type="file" id="batchInput" accept="image/*" multiple class="hidden" />
-    <div class="row-between">
+    <div class="title-row">
       <div>
-        <div class="section-title" style="margin:0;">Batch Queue</div>
-        <span class="tiny">Up to 5 photos • 1 Ad per batch export</span>
+        <h2>Batch Queue</h2>
+        <span class="muted">Select photos • Export in pairs</span>
       </div>
-      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('batchInput').click()">+ Add</button>
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('batchInput').click()">Add Photos</button>
     </div>
-    <div id="batchGrid" class="thumb-grid" style="margin-top:8px;"></div>
-    <button id="batchExportBtn" class="btn btn-primary btn-block hidden" style="margin-top:8px;" onclick="runBatchExport()">Export Batch (1 Ad)</button>
+    <div id="batchGrid" class="thumbs"></div>
+    <button id="batchBtn" class="btn btn-primary btn-block hidden" style="margin-top:10px;" onclick="exportBatchPair()">Export Batch</button>
   </section>
 
-  <!-- 5. VIDEO CLARITY STUDIO -->
+  <!-- VIDEO STUDIO -->
   <section class="card">
     <input type="file" id="videoInput" accept="video/*" class="hidden" />
-    <div class="row-between">
+    <div class="title-row">
       <div>
-        <div class="section-title" style="margin:0;">Video Clarity Studio</div>
-        <span class="tiny">Best for 10–60s clips • 3 Ads (4 Ads Clean)</span>
+        <h2>Video Enhancement</h2>
+        <span class="muted">Filters, effects & brightness</span>
       </div>
       <button class="btn btn-primary btn-sm" onclick="document.getElementById('videoInput').click()">Select Video</button>
     </div>
-    <div id="vidPanel" class="hidden" style="margin-top:10px;">
-      <div class="video-box"><video id="vidPlayer" controls playsinline></video></div>
-      <div class="slider-row" style="margin-top:8px;"><div class="slider-label"><span>Contrast</span><strong id="vv-con">120%</strong></div><input type="range" id="vs-con" min="80" max="165" value="120" /></div>
-      <div class="slider-row"><div class="slider-label"><span>Brightness</span><strong id="vv-bri">108%</strong></div><input type="range" id="vs-bri" min="70" max="150" value="108" /></div>
-      <div class="slider-row"><div class="slider-label"><span>Saturation</span><strong id="vv-sat">122%</strong></div><input type="range" id="vs-sat" min="50" max="180" value="122" /></div>
-      <div class="grid-2">
-        <button class="btn btn-primary" onclick="runVideoExport(false)">Export (3 Ads)</button>
-        <button class="btn btn-secondary" onclick="runVideoExport(true)">Clean (4 Ads)</button>
+    <div id="vidBox" class="hidden">
+      <div class="vid-wrap">
+        <video id="vidPlayer" controls playsinline></video>
+        <div class="wm-overlay" id="vidWmCenter"><span>Unlimited AI Photo Enhancer</span></div>
+        <div class="wm-corner" id="vidWmCorner">Watermark Active</div>
       </div>
-      <p class="tiny" id="vidStatus" style="margin:6px 0 0;"></p>
+      <div style="margin-top:10px;">
+        <div class="slider"><div class="slider-top"><span>Brightness</span><strong id="vv-bri">110%</strong></div><input type="range" id="vs-bri" min="70" max="150" value="110" /></div>
+        <div class="slider"><div class="slider-top"><span>Contrast</span><strong id="vv-con">122%</strong></div><input type="range" id="vs-con" min="80" max="165" value="122" /></div>
+        <div class="slider"><div class="slider-top"><span>Saturation</span><strong id="vv-sat">125%</strong></div><input type="range" id="vs-sat" min="50" max="180" value="125" /></div>
+        <div class="slider"><div class="slider-top"><span>Sepia Effect</span><strong id="vv-sep">0%</strong></div><input type="range" id="vs-sep" min="0" max="80" value="0" /></div>
+      </div>
+      <div class="grid-3" style="margin-top:8px;">
+        <button class="btn btn-secondary" onclick="unlockCleanVideo()">Unlock Clean</button>
+        <button class="btn btn-primary" onclick="exportVideo(false)">Save Video</button>
+        <button class="btn btn-secondary" onclick="exportVideo(true)">Save Clean</button>
+      </div>
+      <p class="muted" id="vidStatus" style="margin:6px 0 0;"></p>
     </div>
   </section>
 
-  <!-- 6. SAVED GALLERY -->
+  <!-- SAVED GALLERY HISTORY -->
   <section class="card">
-    <div class="row-between">
-      <div class="section-title" style="margin:0;">Saved Gallery</div>
+    <div class="title-row">
+      <h2>Saved Items</h2>
       <button class="btn btn-danger btn-sm" onclick="clearSaved()">Clear</button>
     </div>
-    <div id="savedGrid" class="thumb-grid" style="margin-top:8px;"></div>
+    <div id="savedGrid" class="thumbs"></div>
   </section>
 </main>
 
-<div class="banner-slot" id="bannerSlot">AdMob Adaptive Banner Slot</div>
+<div class="banner-slot" id="bannerSlot">AdMob Banner</div>
 
-<!-- SETTINGS SHEET (Matches Reference Screenshot Options) -->
-<div class="sheet-backdrop" id="settingsSheet" onclick="if(event.target===this)closeSettings()">
+<!-- SETTINGS SHEET -->
+<div class="sheet-bg" id="settingsSheet" onclick="if(event.target===this)closeSettings()">
   <div class="sheet">
-    <div class="row-between" style="margin-bottom:10px;">
-      <strong style="font-size:16px;">⚙️ Settings</strong>
+    <div class="title-row">
+      <h2>Settings</h2>
       <button class="btn btn-secondary btn-sm" onclick="closeSettings()">Close</button>
     </div>
-    <div class="menu-group">
-      <button class="menu-item" onclick="sendFeedback()"><span>💬 Feedback or Suggestions</span><span class="menu-sub">Email</span></button>
-      <button class="menu-item" onclick="shareApp()"><span>📤 Share App</span><span class="menu-sub">No Reward</span></button>
-      <button class="menu-item" onclick="showInfo('FAQ', '100% on-device processing. Photo export = 2 Ads (+1 Ad No Watermark). Video = 3–4 Ads. No subscription.')"><span>❓ FAQ</span><span class="menu-sub">View</span></button>
-      <button class="menu-item" onclick="rateApp()"><span>👍 Rate Us</span><span class="menu-sub">Play Store</span></button>
-      <button class="menu-item" onclick="cycleLang()"><span>🌐 Language Options</span><span class="menu-sub" id="langVal">English</span></button>
-      <button class="menu-item" onclick="showInfo('Terms of Use', 'ClearMint AI is provided as-is for personal photo and video enhancement with zero server uploads.')"><span>📄 Terms of Use</span><span class="menu-sub">View</span></button>
-      <button class="menu-item" onclick="openPrivacy()"><span>🛡 Privacy Policy</span><span class="menu-sub">GitHub Pages</span></button>
-      <button class="menu-item" onclick="openRedeem()"><span>🎟 Redeem Code</span><span class="menu-sub">Promo</span></button>
-      <div class="menu-item" style="cursor:default;"><span>ℹ️ Version</span><span class="menu-sub">v1.0.0</span></div>
+    <div class="list">
+      <button class="row-btn" onclick="location.href='mailto:Dystofflinegamesappsstudio@gmail.com?subject=Unlimited%20AI%20Photo%20Enhancer%20Feedback'"><span>Feedback or Suggestions</span><span class="muted">Email</span></button>
+      <button class="row-btn" onclick="shareApp()"><span>Share App</span><span class="muted">Share</span></button>
+      <button class="row-btn" onclick="showMsg('FAQ', 'All photo and video enhancements run on-device. Watermark stays from start to finish until unlocked via rewarded ads.')"><span>FAQ</span><span class="muted">View</span></button>
+      <button class="row-btn" onclick="window.open('https://play.google.com/store/apps/details?id=com.dystoffline.unlimitedaiphotoenhancer','_blank')"><span>Rate Us</span><span class="muted">Store</span></button>
+      <button class="row-btn" onclick="cycleLang()"><span>Language Options</span><span class="muted" id="langLabel">English</span></button>
+      <button class="row-btn" onclick="showMsg('Terms of Use', 'For personal photo and video enhancement on your device.')"><span>Terms of Use</span><span class="muted">View</span></button>
+      <button class="row-btn" onclick="window.open('https://devanshtechworld04-boop.github.io/clearmint-ai-enhancer/privacy-policy.html','_blank')"><span>Privacy Policy</span><span class="muted">Open</span></button>
+      <div class="row-btn" style="cursor:default;"><span>Version</span><span class="muted">v1.1.0</span></div>
     </div>
   </div>
 </div>
 
-<!-- AD MODAL (Browser preview fallback) -->
-<div class="modal-backdrop" id="adModal">
+<!-- AD FALLBACK MODAL -->
+<div class="modal-bg" id="adModal">
   <div class="modal">
-    <div style="font-size:30px;">🎁</div>
-    <h3 style="margin:8px 0 4px;" id="adTitle">Rewarded Ad</h3>
-    <p class="tiny">Native Google AdMob runs inside the Android APK.</p>
-    <div class="progress"><div id="adBar"></div></div>
-    <strong id="adCount" style="color:var(--orange-2); font-size:12px;">4s</strong>
+    <h3 style="margin:0 0 6px;" id="adTitle">Rewarded Ad</h3>
+    <p class="muted" style="margin:0;">Native Google AdMob plays inside Android APK.</p>
+    <div class="bar"><div id="adBar"></div></div>
+    <strong id="adTimer" style="color:var(--accent-2); font-size:12px;">4s</strong>
   </div>
 </div>
 
-<!-- INFO / REDEEM MODAL -->
-<div class="modal-backdrop" id="infoModal" onclick="if(event.target===this)this.classList.remove('open')">
+<!-- INFO MODAL -->
+<div class="modal-bg" id="infoModal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal">
-    <h3 style="margin:0 0 8px;" id="infoTitle">Info</h3>
-    <p class="tiny" id="infoBody" style="margin:0 0 12px;"></p>
-    <input id="redeemInput" class="hidden" placeholder="Enter code" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-bottom:10px;" />
-    <button class="btn btn-primary btn-block" id="infoActionBtn" onclick="document.getElementById('infoModal').classList.remove('open')">OK</button>
+    <h3 style="margin:0 0 6px;" id="infoTitle">Info</h3>
+    <p class="muted" style="margin:0 0 12px;" id="infoBody"></p>
+    <button class="btn btn-primary btn-block" onclick="document.getElementById('infoModal').classList.remove('open')">OK</button>
   </div>
 </div>
 
@@ -321,66 +329,50 @@ const ADMOB = {
   rewardedId: "ca-app-pub-3940256099942544/5224354917",
   isTesting: true
 };
-const PRIVACY_URL = "https://devanshtechworld04-boop.github.io/clearmint-ai-enhancer/privacy-policy.html";
-const PLAY_URL = "https://play.google.com/store/apps/details?id=com.dystoffline.clearmintai";
 
 const PRESETS = {
-  auto:         { sharp: 55, hdr: 35, denoise: 25, sat: 20, bright: 8,  sepiaFix: false, bg: null },
-  face:         { sharp: 68, hdr: 30, denoise: 42, sat: 12, bright: 12, sepiaFix: false, bg: null },
-  old:          { sharp: 62, hdr: 50, denoise: 36, sat: 18, bright: 15, sepiaFix: true,  bg: null },
-  vivid:        { sharp: 50, hdr: 28, denoise: 15, sat: 52, bright: 6,  sepiaFix: false, bg: null },
-  passport:     { sharp: 60, hdr: 45, denoise: 35, sat: 8,  bright: 18, sepiaFix: false, bg: "#ffffff" },
-  night:        { sharp: 42, hdr: 75, denoise: 40, sat: 24, bright: 32, sepiaFix: false, bg: null },
-  passportBlue: { sharp: 60, hdr: 45, denoise: 35, sat: 8,  bright: 16, sepiaFix: false, bg: "#2b7de9" }
+  auto:         { sharp: 58, bright: 10, contrast: 18, hdr: 35, denoise: 25, sat: 22, warm: 6,   vig: 10, sepiaFix: false, bg: null },
+  face:         { sharp: 66, bright: 14, contrast: 14, hdr: 32, denoise: 44, sat: 14, warm: 8,   vig: 8,  sepiaFix: false, bg: null },
+  old:          { sharp: 64, bright: 16, contrast: 24, hdr: 50, denoise: 36, sat: 18, warm: -8,  vig: 12, sepiaFix: true,  bg: null },
+  vivid:        { sharp: 52, bright: 8,  contrast: 22, hdr: 28, denoise: 18, sat: 54, warm: 10,  vig: 12, sepiaFix: false, bg: null },
+  night:        { sharp: 44, bright: 32, contrast: 20, hdr: 72, denoise: 42, sat: 26, warm: 4,   vig: 6,  sepiaFix: false, bg: null },
+  warm:         { sharp: 48, bright: 12, contrast: 15, hdr: 30, denoise: 20, sat: 25, warm: 26,  vig: 18, sepiaFix: false, bg: null },
+  hdr:          { sharp: 76, bright: 10, contrast: 36, hdr: 65, denoise: 22, sat: 30, warm: 2,   vig: 16, sepiaFix: false, bg: null },
+  matte:        { sharp: 36, bright: 12, contrast: -8, hdr: 45, denoise: 30, sat: -8, warm: 8,   vig: 14, sepiaFix: false, bg: null },
+  passport:     { sharp: 60, bright: 18, contrast: 16, hdr: 42, denoise: 35, sat: 8,  warm: 0,   vig: 0,  sepiaFix: false, bg: "#ffffff" },
+  passportBlue: { sharp: 60, bright: 16, contrast: 16, hdr: 42, denoise: 35, sat: 8,  warm: 0,   vig: 0,  sepiaFix: false, bg: "#2563eb" }
 };
 
-let currentPreset = "auto", sourceImg = null, baseCanvas = document.createElement("canvas"), batchFiles = [], db = null, langIdx = 0;
+let presetKey = "auto", sourceImg = null, baseCanvas = document.createElement("canvas");
+let batchFiles = [], db = null, photoCleanUnlocked = false, videoCleanUnlocked = false, langIdx = 0;
 const LANGS = ["English", "తెలుగు", "हिन्दी"];
 
 function toast(m) {
   const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block";
-  clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 2300);
+  clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 2200);
 }
+function isNative() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
 function openSettings() { document.getElementById("settingsSheet").classList.add("open"); }
 function closeSettings() { document.getElementById("settingsSheet").classList.remove("open"); }
-function isNative() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
-
-// Share App — NO reward/credits granted
-async function shareApp() {
-  if (isNative() && window.Capacitor.Plugins?.Share) {
-    try { await window.Capacitor.Plugins.Share.share({ title: "ClearMint AI", text: "Try ClearMint AI photo & video enhancer:", url: PLAY_URL }); return; } catch (e) {}
-  }
-  if (navigator.share) {
-    try { await navigator.share({ title: "ClearMint AI", url: PLAY_URL }); return; } catch (e) {}
-  }
-  toast("Share link ready");
-}
-function sendFeedback() { window.location.href = "mailto:Dystofflinegamesappsstudio@gmail.com?subject=ClearMint%20AI%20Feedback"; }
-function rateApp() { window.open(PLAY_URL, "_blank"); }
-function openPrivacy() { window.open(PRIVACY_URL, "_blank"); }
-function cycleLang() {
-  langIdx = (langIdx + 1) % LANGS.length;
-  document.getElementById("langVal").textContent = LANGS[langIdx];
-  document.getElementById("lbl-sub").textContent = LANGS[langIdx] === "తెలుగు" ? "100% ఫోన్‌లోనే • యాడ్స్ ఆధారిత" : "100% On-Device • Ad-Supported";
-  toast("Language: " + LANGS[langIdx]);
-}
-function showInfo(title, body) {
-  document.getElementById("redeemInput").classList.add("hidden");
+function showMsg(title, body) {
   document.getElementById("infoTitle").textContent = title;
   document.getElementById("infoBody").textContent = body;
-  document.getElementById("infoActionBtn").onclick = () => document.getElementById("infoModal").classList.remove("open");
   document.getElementById("infoModal").classList.add("open");
 }
-function openRedeem() {
-  const inp = document.getElementById("redeemInput");
-  inp.value = ""; inp.classList.remove("hidden");
-  document.getElementById("infoTitle").textContent = "Redeem Code";
-  document.getElementById("infoBody").textContent = "Enter a valid creator/event code if available.";
-  document.getElementById("infoActionBtn").onclick = () => {
-    document.getElementById("infoModal").classList.remove("open");
-    toast(inp.value.trim() ? "Code checked (no active promo)" : "Enter a code");
-  };
-  document.getElementById("infoModal").classList.add("open");
+function cycleLang() {
+  langIdx = (langIdx + 1) % LANGS.length;
+  document.getElementById("langLabel").textContent = LANGS[langIdx];
+  toast(LANGS[langIdx]);
+}
+
+// Share App — NO rewards granted
+async function shareApp() {
+  const url = "https://play.google.com/store/apps/details?id=com.dystoffline.unlimitedaiphotoenhancer";
+  if (isNative() && window.Capacitor.Plugins?.Share) {
+    try { await window.Capacitor.Plugins.Share.share({ title: "Unlimited AI Photo Enhancer", url }); return; } catch (e) {}
+  }
+  if (navigator.share) { try { await navigator.share({ title: "Unlimited AI Photo Enhancer", url }); return; } catch (e) {} }
+  toast("Share ready");
 }
 
 async function initAds() {
@@ -394,7 +386,7 @@ async function initAds() {
   } catch (e) {}
 }
 
-function showRewardedAd(label) {
+function showRewardedAd(title) {
   return new Promise(async (resolve) => {
     if (isNative() && window.Capacitor.Plugins?.AdMob) {
       const { AdMob } = window.Capacitor.Plugins;
@@ -411,34 +403,36 @@ function showRewardedAd(label) {
         return;
       } catch (e) { rSub?.remove(); dSub?.remove(); }
     }
-    const modal = document.getElementById("adModal"), bar = document.getElementById("adBar"), cnt = document.getElementById("adCount");
-    document.getElementById("adTitle").textContent = label;
+    const modal = document.getElementById("adModal"), bar = document.getElementById("adBar"), tm = document.getElementById("adTimer");
+    document.getElementById("adTitle").textContent = title;
     modal.classList.add("open");
-    let s = 4; bar.style.width = "0%"; cnt.textContent = s + "s";
+    let s = 4; bar.style.width = "0%"; tm.textContent = s + "s";
     const iv = setInterval(() => {
-      s--; bar.style.width = ((4 - s) / 4) * 100 + "%"; cnt.textContent = s + "s";
+      s--; bar.style.width = ((4 - s) / 4) * 100 + "%"; tm.textContent = s + "s";
       if (s <= 0) { clearInterval(iv); modal.classList.remove("open"); resolve(true); }
     }, 700);
   });
 }
-async function runAds(count, title) {
-  for (let i = 1; i <= count; i++) {
-    if (!(await showRewardedAd(`${title} (${i}/${count})`))) { toast("Watch full ad to continue"); return false; }
-  }
-  return true;
+
+function updateWatermarkUI() {
+  document.getElementById("wmCenter").classList.toggle("hidden", photoCleanUnlocked);
+  document.getElementById("wmCorner").textContent = photoCleanUnlocked ? "Clean Unlocked" : "Watermark Active";
+  document.getElementById("vidWmCenter").classList.toggle("hidden", videoCleanUnlocked);
+  document.getElementById("vidWmCorner").textContent = videoCleanUnlocked ? "Clean Unlocked" : "Watermark Active";
 }
 
-function selectPreset(pKey, btn) {
-  currentPreset = pKey;
-  document.querySelectorAll(".tool-btn").forEach(b => b.classList.toggle("active", b.dataset.p === pKey));
-  const p = PRESETS[pKey] || PRESETS.auto;
-  ["sharp","hdr","denoise","sat","bright"].forEach(k => {
+function applyPreset(key) {
+  presetKey = key;
+  document.querySelectorAll(".preset").forEach(b => b.classList.toggle("active", b.dataset.p === key));
+  const p = PRESETS[key] || PRESETS.auto;
+  ["sharp","bright","contrast","hdr","denoise","sat","warm","vig"].forEach(k => {
     document.getElementById("s-" + k).value = p[k];
     document.getElementById("v-" + k).textContent = p[k];
   });
-  renderPreview();
+  renderPhoto();
 }
-function pickPhoto(pKey) { selectPreset(pKey, document.querySelector(`.tool-btn[data-p="${pKey}"]`)); document.getElementById("photoInput").click(); }
+document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.p)));
+function pickPhoto(key) { applyPreset(key); document.getElementById("photoInput").click(); }
 
 document.getElementById("photoInput").addEventListener("change", (e) => {
   const f = e.target.files?.[0]; if (!f) return;
@@ -447,14 +441,16 @@ document.getElementById("photoInput").addEventListener("change", (e) => {
     const img = new Image();
     img.onload = () => {
       sourceImg = img;
-      const sc = Math.min(1, 1050 / Math.max(img.width, img.height));
-      baseCanvas.width = Math.round(img.width * sc); baseCanvas.height = Math.round(img.height * sc);
+      photoCleanUnlocked = false;
+      updateWatermarkUI();
+      const s = Math.min(1, 1050 / Math.max(img.width, img.height));
+      baseCanvas.width = Math.round(img.width * s); baseCanvas.height = Math.round(img.height * s);
       baseCanvas.getContext("2d").drawImage(img, 0, 0, baseCanvas.width, baseCanvas.height);
       const bC = document.getElementById("beforeCanvas"); bC.width = baseCanvas.width; bC.height = baseCanvas.height;
       bC.getContext("2d").drawImage(baseCanvas, 0, 0);
-      document.getElementById("photoCard").classList.remove("hidden");
-      document.getElementById("imgInfo").textContent = `${img.width}×${img.height}px`;
-      renderPreview();
+      document.getElementById("photoStageCard").classList.remove("hidden");
+      document.getElementById("photoMeta").textContent = `${img.width}×${img.height}`;
+      renderPhoto();
     };
     img.src = fr.result;
   };
@@ -462,18 +458,24 @@ document.getElementById("photoInput").addEventListener("change", (e) => {
 });
 
 function clamp(v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
-function enhanceCanvas(src, dst, pKey) {
-  const p = PRESETS[pKey] || PRESETS.auto;
+
+function enhanceCanvas(src, dst) {
+  const p = PRESETS[presetKey] || PRESETS.auto;
   const sharp = Number(document.getElementById("s-sharp").value);
+  const bright = Number(document.getElementById("s-bright").value) * 1.1;
+  const contrast = (Number(document.getElementById("s-contrast").value) + 100) / 100;
   const hdr = Number(document.getElementById("s-hdr").value) / 100;
   const denoise = Number(document.getElementById("s-denoise").value);
   const sat = Number(document.getElementById("s-sat").value) / 100;
-  const bright = Number(document.getElementById("s-bright").value) * 1.1;
+  const warm = Number(document.getElementById("s-warm").value) * 0.6;
+  const vig = Number(document.getElementById("s-vig").value) / 100;
+
   const w = src.width, h = src.height;
   dst.width = w; dst.height = h;
   const ctx = dst.getContext("2d", { willReadFrequently: true });
   if (p.bg) { ctx.fillStyle = p.bg; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 0.92; }
   ctx.drawImage(src, 0, 0, w, h); ctx.globalAlpha = 1;
+
   const img = ctx.getImageData(0, 0, w, h), d = img.data, work = new Uint8ClampedArray(d);
   if (denoise > 0) {
     const st = (denoise / 100) * 0.5;
@@ -486,116 +488,204 @@ function enhanceCanvas(src, dst, pKey) {
     }
   }
   const amt = (sharp / 100) * 1.35;
-  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = (y * w + x) * 4;
-    for (let c = 0; c < 3; c++) {
-      const base = work[i+c];
-      const blur = (work[i-4+c] + work[i+4+c] + work[i-w*4+c] + work[i+w*4+c]) * 0.25;
-      let v = base + (base - blur) * amt + hdr * Math.pow(1 - base / 255, 2) * 45 + bright;
-      if (p.sepiaFix && c === 2) v *= 1.12;
-      d[i+c] = clamp(v);
+    let r = work[i], g = work[i+1], b = work[i+2];
+    if (x > 0 && x < w - 1 && y > 0 && y < h - 1) {
+      const rB = (work[i-4] + work[i+4] + work[i-w*4] + work[i+w*4]) * 0.25;
+      const gB = (work[i-3] + work[i+5] + work[i-w*4+1] + work[i+w*4+1]) * 0.25;
+      const bB = (work[i-2] + work[i+6] + work[i-w*4+2] + work[i+w*4+2]) * 0.25;
+      r += (r - rB) * amt; g += (g - gB) * amt; b += (b - bB) * amt;
     }
-    const g = (d[i] + d[i+1] + d[i+2]) / 3;
-    d[i] = clamp(g + (d[i] - g) * (1 + sat));
-    d[i+1] = clamp(g + (d[i+1] - g) * (1 + sat));
-    d[i+2] = clamp(g + (d[i+2] - g) * (1 + sat));
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    const lift = hdr * Math.pow(1 - lum, 2) * 44 + bright;
+    r = ((r - 128) * contrast + 128) + lift + warm;
+    g = ((g - 128) * contrast + 128) + lift;
+    b = ((b - 128) * contrast + 128) + lift - warm * 0.7;
+    if (p.sepiaFix) b *= 1.12;
+    const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+    r = gray + (r - gray) * (1 + sat);
+    g = gray + (g - gray) * (1 + sat);
+    b = gray + (b - gray) * (1 + sat);
+
+    if (vig > 0) {
+      const dx = (x / w - 0.5) * 2, dy = (y / h - 0.5) * 2;
+      const factor = 1 - Math.min(0.85, (dx * dx + dy * dy) * vig * 0.75);
+      r *= factor; g *= factor; b *= factor;
+    }
+    d[i] = clamp(r); d[i+1] = clamp(g); d[i+2] = clamp(b);
   }
   ctx.putImageData(img, 0, 0);
 }
-function renderPreview() { if (sourceImg) enhanceCanvas(baseCanvas, document.getElementById("afterCanvas"), currentPreset); }
-["sharp","hdr","denoise","sat","bright"].forEach(k => {
+
+function drawWatermarkCanvas(canvas) {
+  const ctx = canvas.getContext("2d");
+  ctx.save();
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(-0.42);
+  const fSize = Math.max(20, Math.round(canvas.width * 0.045));
+  ctx.font = `900 ${fSize}px system-ui, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(255,255,255,0.28)";
+  ctx.fillText("Unlimited AI Photo Enhancer", 0, 0);
+  ctx.restore();
+}
+
+function renderPhoto() { if (sourceImg) enhanceCanvas(baseCanvas, document.getElementById("afterCanvas")); }
+["sharp","bright","contrast","hdr","denoise","sat","warm","vig"].forEach(k => {
   document.getElementById("s-" + k).addEventListener("input", () => {
     document.getElementById("v-" + k).textContent = document.getElementById("s-" + k).value;
-    renderPreview();
+    renderPhoto();
   });
 });
 
-async function applyFilterAd(pKey, label) {
-  if (!sourceImg) { toast("Select a photo first"); return; }
-  if (!(await runAds(1, label))) return;
-  selectPreset(pKey, document.querySelector(`.tool-btn[data-p="${pKey}"]`));
-  toast(label + " Applied!");
-}
-async function runPhotoExport(noWm) {
-  if (!sourceImg) return;
-  if (!(await runAds(noWm ? 3 : 2, noWm ? "Clean Photo Export" : "Photo Enhance"))) return;
-  const out = document.createElement("canvas");
-  enhanceCanvas(baseCanvas, out, currentPreset);
-  if (!noWm) {
-    const ctx = out.getContext("2d");
-    ctx.font = "800 22px system-ui"; ctx.fillStyle = "rgba(255,152,56,0.88)";
-    ctx.fillText("ClearMint AI", out.width - 155, out.height - 20);
+async function unlockCleanPhoto() {
+  if (await showRewardedAd("Unlock Clean Photo")) {
+    photoCleanUnlocked = true; updateWatermarkUI(); toast("Clean Photo Unlocked");
   }
-  const url = out.toDataURL("image/jpeg", 0.94), name = `ClearMint_${Date.now()}.jpg`;
-  const a = document.createElement("a"); a.href = url; a.download = name; a.click();
-  await saveDB(url, name); toast("Photo Saved!");
 }
 
+async function saveToGalleryPhoto(dataUrl, fileName) {
+  if (isNative() && window.Capacitor.Plugins?.Media) {
+    try { await window.Capacitor.Plugins.Media.savePhoto({ path: dataUrl, fileName }); return; } catch (e) {}
+  }
+  const a = document.createElement("a"); a.href = dataUrl; a.download = fileName; a.click();
+}
+
+async function exportPhoto(forceClean) {
+  if (!sourceImg) return;
+  if (forceClean && !photoCleanUnlocked) {
+    if (!(await showRewardedAd("Unlock Clean Photo"))) return;
+    photoCleanUnlocked = true; updateWatermarkUI();
+  }
+  const out = document.createElement("canvas");
+  enhanceCanvas(baseCanvas, out);
+  if (!photoCleanUnlocked && !forceClean) drawWatermarkCanvas(out);
+  const dataUrl = out.toDataURL("image/jpeg", 0.95);
+  const name = `UAIPE_${Date.now()}.jpg`;
+  await saveToGalleryPhoto(dataUrl, name);
+  await saveDB(dataUrl, name);
+  toast("Saved to Gallery");
+}
+
+// BATCH QUEUE: 1 Rewarded Ad exports 2 Photos
 document.getElementById("batchInput").addEventListener("change", (e) => {
-  batchFiles = Array.from(e.target.files || []).slice(0, 5);
+  batchFiles = Array.from(e.target.files || []);
   const g = document.getElementById("batchGrid"); g.innerHTML = "";
   batchFiles.forEach(f => {
-    const d = document.createElement("div"); d.className = "thumb-item";
-    d.innerHTML = `<img src="${URL.createObjectURL(f)}" /><div class="thumb-meta"><span class="tiny">${f.name}</span></div>`;
+    const d = document.createElement("div"); d.className = "thumb";
+    d.innerHTML = `<img src="${URL.createObjectURL(f)}" /><div class="p"><span class="muted">${f.name}</span></div>`;
     g.appendChild(d);
   });
-  document.getElementById("batchExportBtn").classList.toggle("hidden", batchFiles.length === 0);
+  document.getElementById("batchBtn").classList.toggle("hidden", batchFiles.length === 0);
 });
-async function runBatchExport() {
-  if (!batchFiles.length || !(await runAds(1, "Batch Export"))) return;
-  for (const f of batchFiles) {
-    const url = await new Promise(res => {
+
+async function exportBatchPair() {
+  if (!batchFiles.length) return;
+  const pair = batchFiles.slice(0, 2);
+  if (!(await showRewardedAd("Batch Export"))) return;
+  for (const f of pair) {
+    const dataUrl = await new Promise(res => {
       const fr = new FileReader(); fr.onload = () => {
         const im = new Image(); im.onload = () => {
           const c = document.createElement("canvas"), s = Math.min(1, 1400 / Math.max(im.width, im.height));
           c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
           c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-          const out = document.createElement("canvas"); enhanceCanvas(c, out, currentPreset);
-          res(out.toDataURL("image/jpeg", 0.92));
+          const out = document.createElement("canvas"); enhanceCanvas(c, out);
+          if (!photoCleanUnlocked) drawWatermarkCanvas(out);
+          res(out.toDataURL("image/jpeg", 0.94));
         }; im.src = fr.result;
       }; fr.readAsDataURL(f);
     });
-    const name = `ClearMint_Batch_${Date.now()}.jpg`;
-    const a = document.createElement("a"); a.href = url; a.download = name; a.click();
-    await saveDB(url, name);
+    const name = `UAIPE_Batch_${Date.now()}.jpg`;
+    await saveToGalleryPhoto(dataUrl, name);
+    await saveDB(dataUrl, name);
   }
-  toast("Batch Exported!");
+  batchFiles = batchFiles.slice(2);
+  document.getElementById("batchInput").dispatchEvent(new Event("change"));
+  toast("Batch Saved to Gallery");
 }
 
+// VIDEO STUDIO
 const vidPlayer = document.getElementById("vidPlayer");
 document.getElementById("videoInput").addEventListener("change", (e) => {
   const f = e.target.files?.[0]; if (!f) return;
-  vidPlayer.src = URL.createObjectURL(f); document.getElementById("vidPanel").classList.remove("hidden");
+  vidPlayer.src = URL.createObjectURL(f);
+  videoCleanUnlocked = false; updateWatermarkUI();
+  document.getElementById("vidBox").classList.remove("hidden");
 });
 function vidFilter() {
-  return `contrast(${document.getElementById("vs-con").value}%) brightness(${document.getElementById("vs-bri").value}%) saturate(${document.getElementById("vs-sat").value}%)`;
+  const b = document.getElementById("vs-bri").value;
+  const c = document.getElementById("vs-con").value;
+  const s = document.getElementById("vs-sat").value;
+  const sp = document.getElementById("vs-sep").value;
+  document.getElementById("vv-bri").textContent = b + "%";
+  document.getElementById("vv-con").textContent = c + "%";
+  document.getElementById("vv-sat").textContent = s + "%";
+  document.getElementById("vv-sep").textContent = sp + "%";
+  return `brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${sp}%)`;
 }
-["con","bri","sat"].forEach(k => document.getElementById("vs-" + k).addEventListener("input", () => {
-  document.getElementById("vv-" + k).textContent = document.getElementById("vs-" + k).value + "%";
+["bri","con","sat","sep"].forEach(k => document.getElementById("vs-" + k).addEventListener("input", () => {
   vidPlayer.style.filter = vidFilter();
 }));
-async function runVideoExport(clean) {
-  if (!vidPlayer.src || !(await runAds(clean ? 4 : 3, clean ? "Clean Video Export" : "Video Export"))) return;
-  const st = document.getElementById("vidStatus"); st.textContent = "Rendering... Keep screen awake.";
-  const c = document.createElement("canvas"); c.width = 640; c.height = 360; const ctx = c.getContext("2d");
-  const rec = new MediaRecorder(c.captureStream(24), { mimeType: MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "" });
-  const chunks = []; rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-  rec.onstop = () => {
-    const url = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
-    const a = document.createElement("a"); a.href = url; a.download = `ClearMint_Vid_${Date.now()}.webm`; a.click();
-    st.textContent = "Exported!"; toast("Video Saved!");
+
+async function unlockCleanVideo() {
+  if (await showRewardedAd("Unlock Clean Video")) {
+    videoCleanUnlocked = true; updateWatermarkUI(); toast("Clean Video Unlocked");
+  }
+}
+
+async function exportVideo(forceClean) {
+  if (!vidPlayer.src) return;
+  if (forceClean && !videoCleanUnlocked) {
+    if (!(await showRewardedAd("Unlock Clean Video"))) return;
+    videoCleanUnlocked = true; updateWatermarkUI();
+  }
+  const st = document.getElementById("vidStatus");
+  st.textContent = "Exporting video...";
+  const c = document.createElement("canvas"); c.width = 720; c.height = 405;
+  const ctx = c.getContext("2d");
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8") ? "video/webm;codecs=vp8" : "video/webm";
+  const rec = new MediaRecorder(c.captureStream(24), { mimeType: mime });
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = async () => {
+    const blob = new Blob(chunks, { type: "video/webm" });
+    const name = `UAIPE_Video_${Date.now()}.webm`;
+    if (isNative() && window.Capacitor.Plugins?.Media) {
+      try {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          await window.Capacitor.Plugins.Media.saveVideo({ path: reader.result, fileName: name });
+        };
+        reader.readAsDataURL(blob);
+      } catch (e) {}
+    } else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    }
+    st.textContent = "Saved to Gallery";
+    toast("Video Saved");
   };
   vidPlayer.currentTime = 0; rec.start(); await vidPlayer.play();
+  const filterStr = vidFilter();
   const loop = () => {
     if (vidPlayer.paused || vidPlayer.ended) { if (rec.state === "recording") rec.stop(); return; }
-    ctx.filter = vidFilter(); ctx.drawImage(vidPlayer, 0, 0, c.width, c.height); requestAnimationFrame(loop);
+    ctx.filter = filterStr;
+    ctx.drawImage(vidPlayer, 0, 0, c.width, c.height);
+    if (!videoCleanUnlocked && !forceClean) {
+      ctx.save(); ctx.filter = "none"; ctx.translate(c.width/2, c.height/2); ctx.rotate(-0.4);
+      ctx.font = "900 22px system-ui"; ctx.textAlign = "center"; ctx.fillStyle = "rgba(255,255,255,0.32)";
+      ctx.fillText("Unlimited AI Photo Enhancer", 0, 0); ctx.restore();
+    }
+    requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
 }
 
+// INDEXEDDB HISTORY
 function openDB() {
   return new Promise(res => {
-    const r = indexedDB.open("ClearMintDB", 1);
+    const r = indexedDB.open("UAIPE_DB", 1);
     r.onupgradeneeded = () => r.result.createObjectStore("items", { keyPath: "id" });
     r.onsuccess = () => res(r.result); r.onerror = () => res(null);
   });
@@ -611,8 +701,8 @@ async function renderSaved() {
   const req = db.transaction("items", "readonly").objectStore("items").getAll();
   req.onsuccess = () => {
     (req.result || []).reverse().forEach(it => {
-      const d = document.createElement("div"); d.className = "thumb-item";
-      d.innerHTML = `<img src="${it.dataUrl}" /><div class="thumb-meta"><a class="btn btn-primary btn-sm btn-block" href="${it.dataUrl}" download="${it.name}">Save</a></div>`;
+      const d = document.createElement("div"); d.className = "thumb";
+      d.innerHTML = `<img src="${it.dataUrl}" /><div class="p"><button class="btn btn-primary btn-sm btn-block" onclick="saveToGalleryPhoto('${it.dataUrl}','${it.name}')">Save Gallery</button></div>`;
       g.appendChild(d);
     });
   };
@@ -622,18 +712,19 @@ async function clearSaved() {
   db.transaction("items", "readwrite").objectStore("items").clear(); renderSaved();
 }
 
-const wrap = document.getElementById("compareWrap"); let drag = false;
-wrap.addEventListener("pointerdown", e => { drag = true; wrap.setPointerCapture(e.pointerId); });
-wrap.addEventListener("pointermove", e => {
+// SPLIT SLIDER
+const box = document.getElementById("stageBox"); let drag = false;
+box.addEventListener("pointerdown", e => { drag = true; box.setPointerCapture(e.pointerId); });
+box.addEventListener("pointermove", e => {
   if (!drag) return;
-  const r = document.getElementById("compareStage").getBoundingClientRect();
+  const r = document.getElementById("stageInner").getBoundingClientRect();
   const pct = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
-  document.getElementById("afterLayer").style.clipPath = `inset(0 0 0 ${pct}%)`;
-  document.getElementById("splitHandle").style.left = pct + "%";
+  document.getElementById("afterClip").style.clipPath = `inset(0 0 0 ${pct}%)`;
+  document.getElementById("splitLine").style.left = pct + "%";
 });
-wrap.addEventListener("pointerup", () => drag = false);
+box.addEventListener("pointerup", () => drag = false);
 
-initAds(); renderSaved();
+updateWatermarkUI(); initAds(); renderSaved();
 </script>
 </body>
 </html>
