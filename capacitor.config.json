@@ -1,8 +1,13 @@
 {
-  "appId": "com.dystoffline.clearmintai",
-  "appName": "ClearMint AI",
+  "appId": "com.dystoffline.unlimitedaiphotoenhancer",
+  "appName": "Unlimited AI Photo Enhancer",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
+  },
+  "plugins": {
+    "Media": {
+      "androidGalleryMode": true
+    }
   }
 }
